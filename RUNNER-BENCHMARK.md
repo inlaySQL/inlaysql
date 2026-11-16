@@ -12,23 +12,23 @@ Read two of these against each other, never one of them against
 `BENCHMARK.md`. A run-to-run swing under 20% on this machine class is
 noise, not signal.
 
-- generated: 2026-11-09T12:33:05Z
-- commit: 5e1eb91
+- generated: 2026-11-16T12:28:44Z
+- commit: c96db6f
 - workflow: .github/workflows/benchmark.yml (schedule + manual)
 
 ## runner-points-repeat.txt
 
 ```
-date:   2026-11-09T12:06:41Z
-commit: 5e1eb91
+date:   2026-11-16T12:02:13Z
+commit: c96db6f
 dirty:  no
-rustc:  rustc 1.99.1 (58cf8f9c3 2026-10-13)
+rustc:  rustc 1.100.0 (0ef1bc386 2026-11-09)
 host:   Linux 7.0.0-1019-azure x86_64
 
 runs:   3
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T120356Z.txt
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T120552Z.txt
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T120617Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T115933Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T120126Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T120150Z.txt
 
 metrics: 46; disagreeing by 10% or more across runs: 11
 
@@ -39,17 +39,17 @@ figure is the measurement itself, and swinging is what it is not supposed
 to do.
 
   spread      column        median           min           max  row
-  271.5%         max       53.41µs       41.36µs      186.38µs  SQLite (WAL, sync=NORMAL)
-  126.5%         max       17.16ms       14.93ms       36.64ms  InlaySQL
-  126.5%         max       17.16ms       14.93ms       36.64ms  InlaySQL
-   55.9%         max       57.65µs       28.27µs       60.50µs  InlaySQL
-   29.5%         max        3.42ms        3.25ms        4.26ms  SQLite (WAL, sync=NORMAL)
-   24.4%         max       63.14µs       51.59µs       66.97µs  SQLite (journal, sync=FULL, fullfsync)
-   19.9%         p99       11.14µs       10.68µs       12.90µs  SQLite (journal, sync=FULL, fullfsync)
-   17.7%         max       13.98ms       13.17ms       15.64ms  InlaySQL (batched)
-   13.7%         p95       11.20µs       11.13µs       12.67µs  SQLite (WAL, sync=NORMAL)
-   11.2%         max       18.81ms       17.36ms       19.46ms  SQLite (journal, sync=FULL, fullfsync)
-   11.2%         max       18.81ms       17.36ms       19.46ms  SQLite (journal, sync=FULL, fullfsync)
+   78.4%         max      123.02µs       36.12µs      132.52µs  SQLite (WAL, sync=NORMAL)
+   68.0%         max       47.13µs       30.28µs       62.33µs  InlaySQL
+   49.5%         max        3.17ms        3.11ms        4.68ms  SQLite (WAL, sync=NORMAL)
+   30.8%         p99        3.38µs        3.21µs        4.25µs  SQLite (WAL, sync=NORMAL)
+   25.5%         max        8.26ms        6.29ms        8.40ms  InlaySQL
+   25.5%         max        8.26ms        6.29ms        8.40ms  InlaySQL
+   16.4%         max        6.58ms        5.78ms        6.86ms  SQLite (journal, sync=FULL, fullfsync)
+   16.4%         max        6.58ms        5.78ms        6.86ms  SQLite (journal, sync=FULL, fullfsync)
+   13.5%         p99      951.00ns      942.00ns     1070.00ns  InlaySQL
+   11.3%         p99        1.42ms        1.29ms        1.45ms  SQLite (journal, sync=FULL, fullfsync)
+   11.3%         p99        1.42ms        1.29ms        1.45ms  SQLite (journal, sync=FULL, fullfsync)
 
 --- median of all runs, in the layout run.sh printed ---
 
@@ -59,41 +59,41 @@ to do.
 
 point write (one durable commit each)
 engine                                          ops/s        p50        p95        p99        max
-InlaySQL                                         3129   242.00µs   487.45µs     1.33ms    17.16ms
-SQLite (journal, sync=FULL, fullfsync)           1316   693.80µs   948.84µs     1.37ms    18.81ms
-SQLite (WAL, sync=NORMAL)                       78482     9.27µs    11.20µs    20.08µs     3.42ms
-InlaySQL is 2.38x faster than SQLite (journal, sync=FULL, fullfsync)
+InlaySQL                                         3349   240.01µs   437.57µs     1.30ms     8.26ms
+SQLite (journal, sync=FULL, fullfsync)           1394   671.17µs   910.00µs     1.42ms     6.58ms
+SQLite (WAL, sync=NORMAL)                       79182     9.29µs    11.19µs    20.01µs     3.17ms
+InlaySQL is 2.31x faster than SQLite (journal, sync=FULL, fullfsync)
 
 batched write (many rows per commit)
 engine                                          ops/s        p50        p95        p99        max
-InlaySQL (batched)                             176024     3.04µs     3.61µs     6.69µs    13.98ms
-InlaySQL                                         3129   242.00µs   487.45µs     1.33ms    17.16ms
-SQLite (journal, sync=FULL, fullfsync)           1316   693.80µs   948.84µs     1.37ms    18.81ms
-InlaySQL (batched) is 56.38x faster than InlaySQL
+InlaySQL (batched)                             172801     3.01µs     3.61µs     6.62µs    15.58ms
+InlaySQL                                         3349   240.01µs   437.57µs     1.30ms     8.26ms
+SQLite (journal, sync=FULL, fullfsync)           1394   671.17µs   910.00µs     1.42ms     6.58ms
+InlaySQL (batched) is 51.59x faster than InlaySQL
 
 point read (by primary key)
 engine                                          ops/s        p50        p95        p99        max
-InlaySQL                                      1322525   701.00ns   812.00ns   961.00ns    57.65µs
-SQLite (journal, sync=FULL, fullfsync)         122764     7.97µs     8.39µs    11.14µs    63.14µs
-SQLite (WAL, sync=NORMAL)                      361940     2.60µs     2.84µs     3.34µs    53.41µs
-InlaySQL is 10.68x faster than SQLite (journal, sync=FULL, fullfsync)
+InlaySQL                                      1316032   701.00ns   822.00ns   951.00ns    47.13µs
+SQLite (journal, sync=FULL, fullfsync)         124147     7.88µs     8.22µs    11.28µs    63.63µs
+SQLite (WAL, sync=NORMAL)                      361259     2.66µs     2.90µs     3.38µs   123.02µs
+InlaySQL is 10.69x faster than SQLite (journal, sync=FULL, fullfsync)
 ```
 
 ## runner-indexed-repeat.txt
 
 ```
-date:   2026-11-09T12:31:13Z
-commit: 5e1eb91
+date:   2026-11-16T12:26:55Z
+commit: c96db6f
 dirty:  no
-rustc:  rustc 1.99.1 (58cf8f9c3 2026-10-13)
+rustc:  rustc 1.100.0 (0ef1bc386 2026-11-09)
 host:   Linux 7.0.0-1019-azure x86_64
 
 runs:   3
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T120641Z.txt
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T121450Z.txt
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T122302Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T120213Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T121031Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T121843Z.txt
 
-metrics: 42; disagreeing by 10% or more across runs: 12
+metrics: 42; disagreeing by 10% or more across runs: 16
 
 Widest disagreement first. A figure listed here is not worth quoting to
 three digits: the machine moved it further than that between runs. A `max`
@@ -102,18 +102,22 @@ figure is the measurement itself, and swinging is what it is not supposed
 to do.
 
   spread      column        median           min           max  row
-   81.4%         max       60.47µs       54.99µs      104.20µs  InlaySQL (B-tree index)
-   36.1%         max       79.53µs       54.13µs       82.84µs  SQLite (journal, sync=FULL, fullfsync) (index)
-   30.7%         max       43.53µs       40.62µs       54.00µs  SQLite (WAL, sync=NORMAL) (index)
-   21.6%         max       34.18µs       27.59µs       34.96µs  InlaySQL (B-tree index)
-   18.8%         p99       17.37µs       16.34µs       19.60µs  SQLite (WAL, sync=NORMAL) (index)
-   17.4%         max       24.54µs       21.56µs       25.83µs  SQLite (WAL, sync=NORMAL) (index)
-   14.1%         p99        7.58µs        7.50µs        8.57µs  InlaySQL (B-tree index)
-   12.0%       ops/s       149.11x       144.70x       162.62x  InlaySQL (B-tree index) is faster than InlaySQL (no index: full scan)
-   10.5%         p99       14.82µs       13.76µs       15.32µs  SQLite (journal, sync=FULL, fullfsync) (index)
-   10.5%         p95       20.38µs       19.28µs       21.42µs  InlaySQL (B-tree index)
-   10.5%         max        5.54ms        5.32ms        5.90ms  InlaySQL (no index: full scan)
-   10.2%         max        3.03ms        2.84ms        3.15ms  InlaySQL (no index: full scan)
+   98.3%         max       38.22µs       35.16µs       72.72µs  SQLite (WAL, sync=NORMAL) (index)
+   59.2%         max       54.49µs       50.10µs       82.37µs  SQLite (journal, sync=FULL, fullfsync) (index)
+   43.1%         max        2.81ms        2.78ms        3.99ms  InlaySQL (no index: full scan)
+   42.3%         p99        2.81ms        2.77ms        3.96ms  InlaySQL (no index: full scan)
+   42.2%         max       23.61µs       23.11µs       33.08µs  SQLite (WAL, sync=NORMAL) (index)
+   38.3%         max       28.51µs       27.35µs       38.27µs  InlaySQL (B-tree index)
+   33.9%         max       28.75µs       28.43µs       38.17µs  SQLite (journal, sync=FULL, fullfsync) (index)
+   31.5%         p99       21.22µs       21.20µs       27.89µs  SQLite (WAL, sync=NORMAL) (index)
+   24.5%         p95       18.98µs       17.99µs       22.64µs  InlaySQL (B-tree index)
+   23.1%         max       49.12µs       46.99µs       58.35µs  InlaySQL (B-tree index)
+   21.6%         p99       28.29µs       26.80µs       32.91µs  SQLite (journal, sync=FULL, fullfsync) (index)
+   18.9%         p99       26.33µs       24.62µs       29.60µs  InlaySQL (B-tree index)
+   12.2%       ops/s         58699         52296         59485  InlaySQL (B-tree index)
+   12.0%         p50       16.47µs       16.34µs       18.32µs  InlaySQL (B-tree index)
+   11.6%       ops/s       159.87x       143.44x       162.00x  InlaySQL (B-tree index) is faster than InlaySQL (no index: full scan)
+   10.9%         max        7.69ms        6.92ms        7.76ms  InlaySQL (no index: full scan)
 
 --- median of all runs, in the layout run.sh printed ---
 
@@ -123,36 +127,36 @@ to do.
 
 indexed point lookup (WHERE email = ?)
 engine                                                ops/s        p50        p95        p99        max
-InlaySQL (B-tree index)                              226386     4.28µs     4.85µs     7.58µs    60.47µs
-InlaySQL (no index: full scan)                          411     2.42ms     2.48ms     2.54ms     5.54ms
-SQLite (journal, sync=FULL, fullfsync) (index)       107696     8.74µs    10.61µs    14.82µs    79.53µs
-SQLite (WAL, sync=NORMAL) (index)                    247411     3.50µs     5.59µs     6.07µs    43.53µs
-InlaySQL (B-tree index) is 552.12x faster than InlaySQL (no index: full scan)
+InlaySQL (B-tree index)                              228740     4.26µs     4.65µs     7.64µs    49.12µs
+InlaySQL (no index: full scan)                          410     2.43ms     2.49ms     2.56ms     7.69ms
+SQLite (journal, sync=FULL, fullfsync) (index)       107736     8.75µs    10.54µs    14.37µs    54.49µs
+SQLite (WAL, sync=NORMAL) (index)                    244048     3.55µs     5.58µs     6.04µs    38.22µs
+InlaySQL (B-tree index) is 558.64x faster than InlaySQL (no index: full scan)
 
 indexed range lookup (WHERE email >= ? AND email < ?, RANGE_SIZE=50)
 engine                                                ops/s        p50        p95        p99        max
-InlaySQL (B-tree index)                               54272    17.93µs    20.38µs    26.37µs    34.18µs
-InlaySQL (no index: full scan)                          364     2.74ms     2.80ms     2.84ms     3.03ms
-SQLite (journal, sync=FULL, fullfsync) (index)        55761    17.49µs    20.57µs    26.21µs    27.74µs
-SQLite (WAL, sync=NORMAL) (index)                     78529    12.40µs    15.16µs    17.37µs    24.54µs
-InlaySQL (B-tree index) is 149.11x faster than InlaySQL (no index: full scan)
+InlaySQL (B-tree index)                               58699    16.47µs    18.98µs    26.33µs    28.51µs
+InlaySQL (no index: full scan)                          365     2.73ms     2.77ms     2.81ms     2.81ms
+SQLite (journal, sync=FULL, fullfsync) (index)        54908    17.69µs    20.84µs    28.29µs    28.75µs
+SQLite (WAL, sync=NORMAL) (index)                     76372    12.58µs    15.80µs    21.22µs    23.61µs
+InlaySQL (B-tree index) is 159.87x faster than InlaySQL (no index: full scan)
 ```
 
 ## runner-joins-repeat.txt
 
 ```
-date:   2026-11-09T12:32:44Z
-commit: 5e1eb91
+date:   2026-11-16T12:28:26Z
+commit: c96db6f
 dirty:  no
-rustc:  rustc 1.99.1 (58cf8f9c3 2026-10-13)
+rustc:  rustc 1.100.0 (0ef1bc386 2026-11-09)
 host:   Linux 7.0.0-1019-azure x86_64
 
 runs:   3
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T123113Z.txt
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T123143Z.txt
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T123214Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T122655Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T122725Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T122756Z.txt
 
-metrics: 74; disagreeing by 10% or more across runs: 26
+metrics: 74; disagreeing by 10% or more across runs: 17
 
 Widest disagreement first. A figure listed here is not worth quoting to
 three digits: the machine moved it further than that between runs. A `max`
@@ -161,31 +165,23 @@ figure is the measurement itself, and swinging is what it is not supposed
 to do.
 
   spread      column        median           min           max  row
-   46.9%         max       18.98µs       18.25µs       27.16µs  SQLite (WAL, sync=NORMAL) (index)
-   40.8%         p95        7.45µs        7.32µs       10.36µs  SQLite (WAL, sync=NORMAL) (index)
-   39.1%         p99       26.63µs       22.29µs       32.69µs  SQLite (journal, sync=FULL, fullfsync) (index)
-   34.2%         max       30.13ms       27.81ms       38.10ms  SQLite (WAL, sync=NORMAL) (index)
-   31.6%         max       26.80µs       22.02µs       30.49µs  SQLite (journal, sync=FULL, fullfsync) (index)
-   28.5%        cold       22.02µs       20.53µs       26.80µs  SQLite (journal, sync=FULL, fullfsync) (index)
-   22.1%         p99       17.31µs       16.44µs       20.26µs  SQLite (WAL, sync=NORMAL) (index)
-   18.7%        cold      144.95µs      144.63µs      171.75µs  InlaySQL
-   18.7%         max      144.95µs      144.63µs      171.75µs  InlaySQL
-   18.7%         max       51.26µs       49.78µs       59.35µs  InlaySQL
-   18.7%        cold       51.26µs       49.78µs       59.35µs  InlaySQL
-   18.0%         p95       19.80µs       17.55µs       21.11µs  InlaySQL
-   15.7%         max       81.92ms       81.56ms       94.46ms  SQLite (journal, sync=FULL, fullfsync) (index)
-   15.6%         p99       27.90ms       27.78ms       32.12ms  SQLite (WAL, sync=NORMAL) (index)
-   15.2%         max       33.39µs       33.17µs       38.23µs  SQLite (journal, sync=FULL, fullfsync) (index)
-   14.3%        cold       11.53µs       10.82µs       12.46µs  SQLite (WAL, sync=NORMAL) (index)
-   14.2%         max       11.53µs       10.82µs       12.46µs  SQLite (WAL, sync=NORMAL) (index)
-   13.8%         p99       19.15µs       17.89µs       20.53µs  SQLite (journal, sync=FULL, fullfsync) (index)
-   13.1%         p99       16.45ms       14.43ms       16.58ms  InlaySQL
-   11.6%         p95       15.41ms       14.61ms       16.39ms  InlaySQL
-   11.0%         max       54.01ms       52.16ms       58.10ms  InlaySQL
-   11.0%        cold       54.01ms       52.16ms       58.10ms  InlaySQL
-   10.7%         p50       13.75ms       13.62ms       15.09ms  InlaySQL
-   10.6%        cold       18.98µs       18.25µs       20.26µs  SQLite (WAL, sync=NORMAL) (index)
-   10.5%         p95       15.73ms       14.29ms       15.94ms  InlaySQL
+   52.0%         p99       15.77µs        8.24µs       16.44µs  SQLite (WAL, sync=NORMAL) (index)
+   49.9%         p99        9.03µs        5.10µs        9.61µs  SQLite (WAL, sync=NORMAL) (index)
+   46.3%         p99       28.57µs       24.44µs       37.66µs  InlaySQL
+   34.7%         p95       18.50µs       17.64µs       24.06µs  InlaySQL
+   24.6%        cold       19.46µs       17.46µs       22.24µs  SQLite (journal, sync=FULL, fullfsync) (index)
+   22.3%         p99       20.91µs       19.85µs       24.52µs  InlaySQL
+   21.5%         max       19.46µs       18.05µs       22.24µs  SQLite (journal, sync=FULL, fullfsync) (index)
+   20.8%         max       12.53µs        9.99µs       12.59µs  SQLite (WAL, sync=NORMAL) (index)
+   20.4%        cold       41.29µs       40.94µs       49.36µs  InlaySQL
+   20.4%         max       41.29µs       40.94µs       49.36µs  InlaySQL
+   13.0%         max       28.33µs       27.06µs       30.75µs  SQLite (journal, sync=FULL, fullfsync) (index)
+   13.0%        cold       28.33µs       27.06µs       30.75µs  SQLite (journal, sync=FULL, fullfsync) (index)
+   10.8%         p99       13.93ms       13.72ms       15.23ms  InlaySQL
+   10.3%         p50       11.51ms       11.43ms       12.61ms  InlaySQL
+   10.2%        cold      123.01µs      113.28µs      125.80µs  InlaySQL
+   10.2%         max      123.01µs      113.28µs      125.80µs  InlaySQL
+   10.0%        cold        9.61µs        9.03µs        9.99µs  SQLite (WAL, sync=NORMAL) (index)
 
 --- median of all runs, in the layout run.sh printed ---
 
@@ -195,48 +191,48 @@ to do.
 
 join, PK inner (FROM posts JOIN users ON posts.user_id = users.id)
 engine                                              joins/s       cold        p50        p95        p99        max
-InlaySQL                                                 69     54.01ms    13.75ms    15.73ms    16.45ms    54.01ms
-SQLite (journal, sync=FULL, fullfsync) (index)           37     27.13ms    27.22ms    27.36ms    27.90ms    28.40ms
-SQLite (WAL, sync=NORMAL) (index)                        36    27.40ms    27.45ms    27.67ms    27.90ms    30.13ms
-InlaySQL is 1.75x faster than SQLite (journal, sync=FULL, fullfsync) (index)
+InlaySQL                                                 83     51.44ms    11.51ms    13.08ms    13.93ms    51.44ms
+SQLite (journal, sync=FULL, fullfsync) (index)           35     28.11ms    28.37ms    28.62ms    29.10ms    31.38ms
+SQLite (WAL, sync=NORMAL) (index)                        35     28.17ms    28.44ms    28.66ms    29.68ms    29.91ms
+InlaySQL is 2.19x faster than SQLite (journal, sync=FULL, fullfsync) (index)
 
 join, PK inner, LIMIT 10 (FROM posts JOIN users ON posts.user_id = users.id)
 engine                                              joins/s       cold        p50        p95        p99        max
-InlaySQL                                              96576    51.26µs     9.61µs    11.79µs    20.61µs    51.26µs
-SQLite (journal, sync=FULL, fullfsync) (index)       102500    22.02µs     9.46µs     9.61µs    19.15µs    26.80µs
-SQLite (WAL, sync=NORMAL) (index)                    228986    11.53µs     4.25µs     4.34µs     4.93µs    11.53µs
-InlaySQL is 1.06x slower than SQLite (journal, sync=FULL, fullfsync) (index)
+InlaySQL                                              99407    41.29µs     9.41µs    11.30µs    20.91µs    41.29µs
+SQLite (journal, sync=FULL, fullfsync) (index)       102416    19.46µs     9.48µs     9.66µs    17.46µs    19.46µs
+SQLite (WAL, sync=NORMAL) (index)                    221897     9.61µs     4.32µs     4.46µs     9.03µs     12.53µs
+InlaySQL is 1.04x slower than SQLite (journal, sync=FULL, fullfsync) (index)
 
 join, secondary-index inner (FROM users JOIN posts ON posts.user_id = users.id)
 engine                                              joins/s       cold        p50        p95        p99        max
-InlaySQL                                                 66     88.41ms    14.27ms    15.41ms    15.86ms    88.41ms
-SQLite (journal, sync=FULL, fullfsync) (index)           13     79.19ms    79.52ms    80.20ms    80.86ms    81.92ms
-SQLite (WAL, sync=NORMAL) (index)                        12     79.50ms    79.78ms    81.51ms    82.21ms    82.84ms
-InlaySQL is 5.14x faster than SQLite (journal, sync=FULL, fullfsync) (index)
+InlaySQL                                                 73     82.90ms    12.79ms    14.44ms    15.34ms    82.90ms
+SQLite (journal, sync=FULL, fullfsync) (index)           12     81.78ms    81.80ms    83.46ms    84.26ms    84.33ms
+SQLite (WAL, sync=NORMAL) (index)                        12     81.83ms    82.20ms    82.52ms    83.02ms    84.89ms
+InlaySQL is 5.69x faster than SQLite (journal, sync=FULL, fullfsync) (index)
 
 join, secondary-index inner, LIMIT 10 (FROM users JOIN posts ON posts.user_id = users.id)
 engine                                              joins/s       cold        p50        p95        p99        max
-InlaySQL                                              61205   144.95µs    14.16µs    19.80µs    25.75µs   144.95µs
-SQLite (journal, sync=FULL, fullfsync) (index)        77261    33.17µs    12.45µs    12.73µs    26.63µs    33.39µs
-SQLite (WAL, sync=NORMAL) (index)                    134057    18.98µs     7.18µs     7.45µs    17.31µs    18.98µs
-InlaySQL is 1.28x slower than SQLite (journal, sync=FULL, fullfsync) (index)
+InlaySQL                                              63953   123.01µs    13.78µs    18.50µs    28.57µs   123.01µs
+SQLite (journal, sync=FULL, fullfsync) (index)        77871    28.33µs    12.53µs    12.84µs    21.96µs    28.33µs
+SQLite (WAL, sync=NORMAL) (index)                    132342    16.11µs     7.33µs     7.53µs    15.77µs    16.43µs
+InlaySQL is 1.25x slower than SQLite (journal, sync=FULL, fullfsync) (index)
 ```
 
 ## runner-concurrency-repeat.txt
 
 ```
-date:   2026-11-09T12:32:54Z
-commit: 5e1eb91
+date:   2026-11-16T12:28:35Z
+commit: c96db6f
 dirty:  no
-rustc:  rustc 1.99.1 (58cf8f9c3 2026-10-13)
+rustc:  rustc 1.100.0 (0ef1bc386 2026-11-09)
 host:   Linux 7.0.0-1019-azure x86_64
 
 runs:   3
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T123244Z.txt
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T123247Z.txt
-        /home/runner/work/inlaysql/inlaysql/bench/results/20261109T123251Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T122827Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T122829Z.txt
+        /home/runner/work/inlaysql/inlaysql/bench/results/20261116T122832Z.txt
 
-metrics: 252; disagreeing by 10% or more across runs: 55
+metrics: 252; disagreeing by 10% or more across runs: 57
 
 Widest disagreement first. A figure listed here is not worth quoting to
 three digits: the machine moved it further than that between runs. A `max`
@@ -245,31 +241,31 @@ figure is the measurement itself, and swinging is what it is not supposed
 to do.
 
   spread      column        median           min           max  row
-  310.8%         max        3.71ms        3.71ms       15.24ms  SQLite (journal, sync=FULL, fullfsync)
-  275.0%         max        1.88ms        1.84ms        7.01ms  InlaySQL (parallel WAL regions)
-  127.1%         p99        1.18ms        1.05ms        2.55ms  SQLite (journal, sync=FULL, fullfsync)
-   84.3%         max       12.79ms        9.17ms       19.95ms  InlaySQL (parallel WAL regions)
-   65.2%      lock.)         9.20%         4.70%        10.70%  buckets: writers, busy ms over commits — gate_wait, gate_hold, follower_wait, gather_spin, fsync, post, pre-gate residual (<v> gate waits, racing holds)
-   56.7%         p95        1.34ms        1.17ms        1.93ms  InlaySQL (parallel WAL regions)
-   55.6%         max        6.58ms        5.68ms        9.34ms  InlaySQL (parallel WAL regions)
-   53.2%         max       14.13ms        7.56ms       15.08ms  SQLite (journal, sync=FULL, fullfsync)
-   52.0%      lock.)             5             5           7.6  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
-   33.8%         p99        1.48ms        1.20ms        1.70ms  SQLite (journal, sync=FULL, fullfsync)
-   33.3%      lock.)         0.30%         0.30%         0.40%  buckets: writers, busy ms over commits — gate_wait, gate_hold, follower_wait, gather_spin, fsync, post, pre-gate residual (<v> gate waits, racing holds)
-   33.3%      lock.)         0.30%         0.20%         0.30%  buckets: writers, busy ms over commits — gate_wait, gate_hold, follower_wait, gather_spin, fsync, post, pre-gate residual (<v> gate waits, racing holds)
-   32.9%         p99        1.01ms        0.90ms        1.23ms  InlaySQL (parallel WAL regions)
+  165.1%         max        3.18ms        2.85ms        8.10ms  SQLite (journal, sync=FULL, fullfsync)
+  115.6%         p99        1.73ms        1.05ms        3.05ms  SQLite (journal, sync=FULL, fullfsync)
+   51.0%      lock.)           5.1             5           7.6  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
+   50.9%         max        9.51ms        8.72ms       13.56ms  InlaySQL (parallel WAL regions)
+   45.7%         max        5.36ms        2.91ms        5.36ms  SQLite (journal, sync=FULL, fullfsync)
+   39.1%      lock.)          0.17          0.12          0.19  barrier cycle: writers, barriers/s — fsync ms, interval ms, idle ms (<v> of the wall clock has no flush in flight); coordinator gather post gap ms/barrier
+   36.5%      lock.)          0.05          0.05          0.07  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
+   36.3%         p99        3.00ms        2.88ms        3.97ms  InlaySQL (parallel WAL regions)
+   31.4%      lock.)           0.1          0.08          0.11  barrier cycle: writers, barriers/s — fsync ms, interval ms, idle ms (<v> of the wall clock has no flush in flight); coordinator gather post gap ms/barrier
    28.6%      lock.)          0.01          0.01          0.01  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
-   27.8%         max       16.30ms       11.98ms       16.51ms  SQLite (journal, sync=FULL, fullfsync)
-   27.3%      lock.)          0.17          0.14          0.18  barrier cycle: writers, barriers/s — fsync ms, interval ms, idle ms (<v> of the wall clock has no flush in flight); coordinator gather post gap ms/barrier
+   28.6%      lock.)          0.01          0.01          0.01  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
+   28.2%      lock.)          0.08          0.08           0.1  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
    25.0%      lock.)             0             0          0.01  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
    25.0%      lock.)         0.40%         0.40%         0.50%  buckets: writers, busy ms over commits — gate_wait, gate_hold, follower_wait, gather_spin, fsync, post, pre-gate residual (<v> gate waits, racing holds)
-   25.0%      lock.)          0.01          0.01          0.01  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
-   25.0%      lock.)          0.01          0.01          0.01  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
-   23.3%         p99        4.20ms        3.48ms        4.46ms  InlaySQL (parallel WAL regions)
-   21.0%      lock.)        34.80%        32.50%        39.80%  barrier cycle: writers, barriers/s — fsync ms, interval ms, idle ms (<v> of the wall clock has no flush in flight); coordinator gather post gap ms/barrier
-   20.1%         p95        3.04ms        2.90ms        3.51ms  InlaySQL (parallel WAL regions)
-   19.2%      lock.)           0.1          0.09          0.11  barrier cycle: writers, barriers/s — fsync ms, interval ms, idle ms (<v> of the wall clock has no flush in flight); coordinator gather post gap ms/barrier
-   18.9%         p99        1.27ms        1.27ms        1.51ms  SQLite (journal, sync=FULL, fullfsync)
+   23.7%      lock.)          0.24          0.21          0.27  barrier cycle: writers, barriers/s — fsync ms, interval ms, idle ms (<v> of the wall clock has no flush in flight); coordinator gather post gap ms/barrier
+   22.4%         p99        5.66ms        5.00ms        6.27ms  InlaySQL (parallel WAL regions)
+   21.1%      lock.)          0.19          0.18          0.22  barrier cycle: writers, barriers/s — fsync ms, interval ms, idle ms (<v> of the wall clock has no flush in flight); coordinator gather post gap ms/barrier
+   21.1%         p99        1.42ms        1.21ms        1.51ms  SQLite (journal, sync=FULL, fullfsync)
+   21.1%         p95      890.15µs      872.22µs     1060.00µs  SQLite (journal, sync=FULL, fullfsync)
+   21.1%         p95      391.67µs      357.28µs      439.80µs  InlaySQL (parallel WAL regions)
+   20.7%      lock.)         5.80%         4.70%         5.90%  buckets: writers, busy ms over commits — gate_wait, gate_hold, follower_wait, gather_spin, fsync, post, pre-gate residual (<v> gate waits, racing holds)
+   20.6%         max        5.30ms        4.42ms        5.51ms  SQLite (journal, sync=FULL, fullfsync)
+   20.0%      lock.)          0.01          0.01          0.01  gate hold: writers, holds, ms mean — read (<v> calls), state (<v>), wal (<v>, KiB), data (<v>, KiB), of which extend (<v> extensions); device ms (<v>), residual ms (<v>), commit-point misses
+   19.8%      lock.)        10.10%         9.60%        11.60%  buckets: writers, busy ms over commits — gate_wait, gate_hold, follower_wait, gather_spin, fsync, post, pre-gate residual (<v> gate waits, racing holds)
+   19.7%      lock.)        13.20%        10.70%        13.30%  buckets: writers, busy ms over commits — gate_wait, gate_hold, follower_wait, gather_spin, fsync, post, pre-gate residual (<v> gate waits, racing holds)
 
 --- median of all runs, in the layout run.sh printed ---
 
@@ -278,42 +274,42 @@ to do.
 (InlaySQL writers flush separate WAL regions in parallel. SQLite's writers
 still serialize at its file lock.)
   barriers: 1 writers, 200 normal flushes over 200 commits (    1 syncs/commit,    1 commits/sync)
-  barrier cycle: 1 writers, 3627.5 barriers/s — fsync  0.18 ms, interval  0.28 ms, idle   0.1 ms (34.80% of the wall clock has no flush in flight); coordinator gather     0 post     0 gap  0.15 ms/barrier
-  buckets: 1 writers, busy   55 ms over 200 commits — gate_wait 0.00%, gate_hold 26.60%, follower_wait 0.00%, gather_spin 0.00%, fsync 66.00%, post 0.30%, pre-gate residual 9.20% (202 gate waits, 0 racing holds)
-  gate hold: 1 writers, 202 holds,  0.07 ms mean —              read  0.01 (748 calls), state     0 (0), wal     0 (200, 4.5 KiB),              data  0.01 (200, 15.7 KiB), of which extend  0.01 (2 extensions);              device  0.03 ms (38.80%), residual  0.04 ms (61.20%), 0 commit-point misses
-  barriers: 2 writers, 220 normal flushes over 400 commits ( 0.55 syncs/commit, 1.82 commits/sync)
-  barrier cycle: 2 writers,   2089 barriers/s — fsync  0.26 ms, interval  0.48 ms, idle  0.22 ms (43.90% of the wall clock has no flush in flight); coordinator gather   0.1 post     0 gap  0.17 ms/barrier
-  buckets: 2 writers, busy   200 ms over 400 commits — gate_wait 5.40%, gate_hold 16.90%, follower_wait 26.50%, gather_spin 10.40%, fsync 28.50%, post 0.40%, pre-gate residual 12.00% (402 gate waits, 202 racing holds)
-  gate hold: 2 writers, 402 holds,  0.08 ms mean —              read  0.01 (958 calls), state     0 (0), wal     0 (400,   5 KiB),              data  0.01 (400, 17.9 KiB), of which extend  0.01 (3 extensions);              device  0.03 ms (34.50%), residual  0.06 ms (65.50%), 1 commit-point misses
-  barriers: 4 writers, 219 normal flushes over 800 commits ( 0.27 syncs/commit, 3.67 commits/sync)
-  barrier cycle: 4 writers, 1130.6 barriers/s — fsync  0.38 ms, interval  0.88 ms, idle  0.51 ms (56.00% of the wall clock has no flush in flight); coordinator gather  0.33 post  0.01 gap  0.17 ms/barrier
-  buckets: 4 writers, busy 743.4 ms over 800 commits — gate_wait 16.80%, gate_hold 11.10%, follower_wait 42.40%, gather_spin 9.30%, fsync 11.30%, post 0.30%, pre-gate residual 8.40% (803 gate waits, 605 racing holds)
-  gate hold: 4 writers, 803 holds,  0.11 ms mean —              read  0.01 (2858 calls), state     0 (4), wal  0.01 (804, 10.5 KiB),              data  0.01 (800,   19 KiB), of which extend  0.01 (4 extensions);              device  0.03 ms (32.30%), residual  0.07 ms (67.70%), 3 commit-point misses
-  barriers: 8 writers, 213 normal flushes over 1600 commits ( 0.13 syncs/commit, 7.54 commits/sync)
-  barrier cycle: 8 writers, 644.2 barriers/s — fsync  0.48 ms, interval  1.55 ms, idle  1.06 ms (68.90% of the wall clock has no flush in flight); coordinator gather  0.84 post  0.03 gap  0.24 ms/barrier
-  buckets: 8 writers, busy 2649.7 ms over 1600 commits — gate_wait 26.10%, gate_hold 7.30%, follower_wait 49.80%, gather_spin 6.80%, fsync 4.00%, post 0.20%, pre-gate residual 6.00% (1603 gate waits, 1394 racing holds)
-  gate hold: 8 writers, 1603 holds,  0.12 ms mean —              read  0.01 (6503 calls), state     0 (8), wal  0.01 (1608, 11.4 KiB),              data  0.01 (1600, 19.7 KiB), of which extend  0.01 (6 extensions);              device  0.03 ms (27.90%), residual  0.09 ms (72.10%), 3 commit-point misses
+  barrier cycle: 1 writers, 3922.1 barriers/s — fsync  0.16 ms, interval  0.26 ms, idle   0.1 ms (38.70% of the wall clock has no flush in flight); coordinator gather     0 post     0 gap  0.15 ms/barrier
+  buckets: 1 writers, busy 50.9 ms over 200 commits — gate_wait 0.00%, gate_hold 27.50%, follower_wait 0.00%, gather_spin 0.00%, fsync 62.10%, post 0.30%, pre-gate residual 10.10% (202 gate waits, 0 racing holds)
+  gate hold: 1 writers, 202 holds,  0.07 ms mean —              read  0.01 (748 calls), state     0 (0), wal     0 (200, 4.5 KiB),              data  0.01 (200, 15.7 KiB), of which extend  0.01 (2 extensions);              device  0.03 ms (38.40%), residual  0.04 ms (61.60%), 0 commit-point misses
+  barriers: 2 writers, 225 normal flushes over 400 commits ( 0.56 syncs/commit, 1.78 commits/sync)
+  barrier cycle: 2 writers, 2171.6 barriers/s — fsync  0.24 ms, interval  0.46 ms, idle  0.19 ms (46.40% of the wall clock has no flush in flight); coordinator gather   0.1 post     0 gap  0.17 ms/barrier
+  buckets: 2 writers, busy 191.7 ms over 400 commits — gate_wait 5.80%, gate_hold 17.20%, follower_wait 25.80%, gather_spin 11.10%, fsync 27.40%, post 0.40%, pre-gate residual 13.20% (402 gate waits, 204 racing holds)
+  gate hold: 2 writers, 402 holds,  0.08 ms mean —              read  0.01 (941 calls), state     0 (0), wal     0 (400, 5.1 KiB),              data  0.01 (400, 17.9 KiB), of which extend  0.01 (3 extensions);              device  0.03 ms (33.40%), residual  0.05 ms (66.60%), 1 commit-point misses
+  barriers: 4 writers, 212 normal flushes over 800 commits ( 0.27 syncs/commit, 3.79 commits/sync)
+  barrier cycle: 4 writers, 1185.6 barriers/s — fsync  0.32 ms, interval  0.84 ms, idle  0.52 ms (62.00% of the wall clock has no flush in flight); coordinator gather  0.35 post  0.01 gap  0.16 ms/barrier
+  buckets: 4 writers, busy 696.7 ms over 800 commits — gate_wait 17.00%, gate_hold 12.20%, follower_wait 40.60%, gather_spin 10.40%, fsync 9.70%, post 0.30%, pre-gate residual 8.40% (803 gate waits, 598 racing holds)
+  gate hold: 4 writers, 803 holds,  0.11 ms mean —              read  0.01 (2864 calls), state     0 (4), wal  0.01 (804, 10.5 KiB),              data  0.01 (800,   19 KiB), of which extend  0.01 (4 extensions);              device  0.03 ms (31.00%), residual  0.07 ms (69.00%), 3 commit-point misses
+  barriers: 8 writers, 208 normal flushes over 1600 commits ( 0.13 syncs/commit, 7.71 commits/sync)
+  barrier cycle: 8 writers, 681.9 barriers/s — fsync  0.41 ms, interval  1.47 ms, idle  1.05 ms (71.50% of the wall clock has no flush in flight); coordinator gather  0.83 post  0.03 gap  0.23 ms/barrier
+  buckets: 8 writers, busy 2427.9 ms over 1600 commits — gate_wait 26.40%, gate_hold 7.60%, follower_wait 49.60%, gather_spin 7.10%, fsync 3.70%, post 0.20%, pre-gate residual 5.90% (1603 gate waits, 1399 racing holds)
+  gate hold: 8 writers, 1603 holds,  0.12 ms mean —              read  0.01 (6463 calls), state     0 (8), wal  0.01 (1608, 11.4 KiB),              data  0.01 (1600, 19.7 KiB), of which extend  0.01 (6 extensions);              device  0.03 ms (27.60%), residual  0.08 ms (72.40%), 3 commit-point misses
 
 engine                                    writers    commits/s    committed  conflicts        p50        p95        p99        max
-InlaySQL (parallel WAL regions)                 1         3628          200       0.00%   231.48µs   415.42µs     1.01ms     1.88ms
-InlaySQL (parallel WAL regions)                 2         3941          400       0.00%   461.40µs   669.27µs     2.14ms     3.40ms
-InlaySQL (parallel WAL regions)                 4         4273          800       0.00%   843.72µs     1.34ms     4.20ms     6.58ms
-InlaySQL (parallel WAL regions)                 8         4793         1600       0.00%     1.47ms     3.04ms     6.78ms    12.79ms
-SQLite (journal, sync=FULL, fullfsync)          1         1270          200       0.00%   731.22µs   961.26µs     1.18ms     3.71ms
-SQLite (journal, sync=FULL, fullfsync)          2         1286          400       0.00%   731.69µs   954.87µs     1.27ms     3.77ms
-SQLite (journal, sync=FULL, fullfsync)          4         1257          800       0.00%   735.28µs   971.50µs     1.48ms    16.30ms
-SQLite (journal, sync=FULL, fullfsync)          8         1256         1600       0.00%   749.74µs     1.01ms     1.35ms    14.13ms
+InlaySQL (parallel WAL regions)                 1         3922          200       0.00%   216.21µs   391.67µs   851.72µs     1.79ms
+InlaySQL (parallel WAL regions)                 2         4156          400       0.00%   454.53µs   627.63µs     1.66ms     3.23ms
+InlaySQL (parallel WAL regions)                 4         4555          800       0.00%   790.88µs     1.39ms     3.00ms     5.74ms
+InlaySQL (parallel WAL regions)                 8         5220         1600       0.00%     1.36ms     2.51ms     5.66ms     9.51ms
+SQLite (journal, sync=FULL, fullfsync)          1         1463          200       0.00%   653.53µs   817.08µs   1020.00µs     2.28ms
+SQLite (journal, sync=FULL, fullfsync)          2         1409          400       0.00%   666.80µs   878.26µs     1.42ms     5.30ms
+SQLite (journal, sync=FULL, fullfsync)          4         1378          800       0.00%   659.32µs   890.15µs     1.73ms     3.18ms
+SQLite (journal, sync=FULL, fullfsync)          8         1424         1600       0.00%   665.78µs   862.04µs     1.36ms     5.36ms
 
-InlaySQL at 8 writers does 1.36x the work of 1 writer, aborting 0.00% of transactions.
+InlaySQL at 8 writers does 1.34x the work of 1 writer, aborting 0.00% of transactions.
 ```
 
 ## runner-compare.txt
 
 ```
-date:   2026-11-09T12:10:24Z
-commit: 5e1eb91
+date:   2026-11-16T12:08:54Z
+commit: c96db6f
 dirty:  no
-rustc:  rustc 1.99.1 (58cf8f9c3 2026-10-13)
+rustc:  rustc 1.100.0 (0ef1bc386 2026-11-09)
 host:   Linux 7.0.0-1019-azure x86_64
 docker: 29.4.2
 load:   override/unknown logical CPUs at start (max per CPU: off)
@@ -324,12 +320,12 @@ load:   override/unknown logical CPUs at start (max per CPU: off)
                                        --- vector search ---     |    --- hybrid (vector + text) ---   
 engine                              recall@k       p50       p95 |   agree       p50       p95    build
 -------------------------------------------------------------------------------------------------------
-InlaySQL (HNSW + BM25)                 1.000   95.00us  243.00us |   0.988  165.00us  207.00us     3.0s
-DuckDB (exhaustive + fts BM25)         1.000    8.97ms    9.40ms |   0.966   19.04ms   25.36ms    40.4s
-DuckDB (vss HNSW + fts BM25)           0.993    7.84ms    8.19ms |   0.956   17.16ms   19.85ms    40.8s
-Meilisearch (arroy ANN + built-in ranking, RRF fused by this driver)     0.996    1.89ms    2.05ms |   0.418    6.21ms    8.10ms     2.4s
-pgvector (HNSW + ts_rank)              0.988  217.00us  304.00us |   0.456   18.84ms   29.14ms     0.8s
-pgvector (exhaustive + ts_rank)        0.999  680.00us  841.00us |   0.465   19.20ms   28.31ms     0.2s
+InlaySQL (HNSW + BM25)                 1.000  178.00us  294.00us |   0.988  301.00us  369.00us     5.2s
+DuckDB (exhaustive + fts BM25)         1.000   11.49ms   14.42ms |   0.966   28.51ms   33.70ms    50.0s
+DuckDB (vss HNSW + fts BM25)           0.992   10.00ms   10.21ms |   0.960   27.42ms   33.41ms    50.6s
+Meilisearch (arroy ANN + built-in ranking, RRF fused by this driver)     0.998    3.45ms    5.21ms |   0.418   10.59ms   12.34ms     3.9s
+pgvector (HNSW + ts_rank)              0.987  378.00us  524.00us |   0.456   34.55ms   51.58ms     1.3s
+pgvector (exhaustive + ts_rank)        0.999    1.08ms    1.20ms |   0.465   35.11ms   52.83ms     0.4s
 
 recall@k is measured against exhaustive cosine similarity — an objective answer.
 `agree` is overlap with InlaySQL's reference fusion (exact vector + exact BM25).
@@ -355,11 +351,11 @@ one query.
                                                                  --- write (durable, one row/commit) --- |      --- read (point lookup) ---      
 engine                                                           write ops/s      p50      p95      p99 |  read ops/s      p50      p95      p99
 ------------------------------------------------------------------------------------------------------------------------------------------------
-InlaySQL                                                              2619.9  158.00us  380.00us    2.78ms |   1695772.1    1.00us    1.00us    1.00us
-InlaySQL (containerised, same volume class as MySQL/PostgreSQL)       2603.2  164.00us  324.00us    2.57ms |   1460604.9    1.00us    1.00us    1.00us
-MySQL 8 (innodb_flush_log_at_trx_commit=1, binlog disabled)           4870.1  192.00us  247.00us  452.00us |     12917.5   72.00us   93.00us  124.00us
-                                                                   commits-per-fsync: 20003/22129 = 0.90
-PostgreSQL 17 (fsync=on, synchronous_commit=on)                       7626.4  125.00us  157.00us  230.00us |     28159.8   35.00us   42.00us   55.00us
+InlaySQL                                                              1567.4  501.00us  634.00us    1.26ms |   1046941.1    1.00us    1.00us    1.00us
+InlaySQL (containerised, same volume class as MySQL/PostgreSQL)       1523.7  511.00us  717.00us    1.49ms |   1061378.2    1.00us    1.00us    1.00us
+MySQL 8 (innodb_flush_log_at_trx_commit=1, binlog disabled)           2974.9  310.00us  459.00us  748.00us |      8166.1  112.00us  166.00us  233.00us
+                                                                   commits-per-fsync: 20003/21867 = 0.91
+PostgreSQL 17 (fsync=on, synchronous_commit=on)                       4794.6  199.00us  266.00us  374.00us |     17704.5   50.00us   78.00us  103.00us
                                                                    commits-per-fsync: 20005/20001 = 1.00
 
 Every row here is configured for real durability — fsync on every commit — matched
@@ -400,21 +396,21 @@ is structural. See bench/README.md for the full accounting.
                                                                                     --- write (durable, one row/commit) ---         |      --- read (point lookup) ---      
 engine                                                                         conn write ops/s      p50      p95      p99 retries |  read ops/s      p50      p95      p99
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-InlaySQL (server, its own MySQL wire — inlaysql serve --mysql)                    1      2599.7  222.00us  369.00us  679.00us       0 |      7535.5   67.00us   80.00us   95.00us
+InlaySQL (server, its own MySQL wire — inlaysql serve --mysql)                    1      1261.7  648.00us  901.00us    1.52ms       0 |      5199.1   99.00us  129.00us  143.00us
                                                                                       commits-per-fsync: 2000/2000 = 1.00
-                                                                                      commits-per-fsync (checkpoint-inclusive): 2012/2012 = 1.00
-InlaySQL (server, its own MySQL wire — inlaysql serve --mysql)                    4      3036.1  627.00us    1.84ms   19.05ms       0 |      8260.3   83.00us  199.00us  273.00us
-                                                                                      commits-per-fsync: 2012/575 = 3.50
-                                                                                      commits-per-fsync (checkpoint-inclusive): 2014/577 = 3.49
-InlaySQL (server, its own MySQL wire — inlaysql serve --mysql)                   16      1871.6    2.27ms   16.67ms   38.12ms       0 |      2210.5  316.00us    1.22ms    2.84ms
-                                                                                      commits-per-fsync: 2015/202 = 9.98
-                                                                                      commits-per-fsync (checkpoint-inclusive): 2022/209 = 9.67
-MySQL 8 (server-to-server, innodb_flush_log_at_trx_commit=1, binlog disabled)     1      3883.7  197.00us  271.00us  506.00us       0 |      7214.5   70.00us   84.00us   97.00us
-                                                                                      commits-per-fsync: 2003/2242 = 0.89
-MySQL 8 (server-to-server, innodb_flush_log_at_trx_commit=1, binlog disabled)     4      7155.6  305.00us  596.00us  949.00us       0 |      7112.3  129.00us  188.00us  242.00us
-                                                                                      commits-per-fsync: 2003/1259 = 1.59
-MySQL 8 (server-to-server, innodb_flush_log_at_trx_commit=1, binlog disabled)    16      3076.2  554.00us    1.54ms    3.01ms       0 |      1839.6  122.00us  902.00us    3.25ms
-                                                                                      commits-per-fsync: 2003/1112 = 1.80
+                                                                                      commits-per-fsync (checkpoint-inclusive): 2013/2013 = 1.00
+InlaySQL (server, its own MySQL wire — inlaysql serve --mysql)                    4      1931.6    1.26ms    1.84ms    9.93ms       0 |      5438.3  110.00us  259.00us  321.00us
+                                                                                      commits-per-fsync: 2008/663 = 3.03
+                                                                                      commits-per-fsync (checkpoint-inclusive): 2015/670 = 3.01
+InlaySQL (server, its own MySQL wire — inlaysql serve --mysql)                   16      1426.8    3.50ms   17.80ms   45.69ms       0 |      1468.7  289.00us    1.47ms    3.37ms
+                                                                                      commits-per-fsync: 2014/181 = 11.13
+                                                                                      commits-per-fsync (checkpoint-inclusive): 2022/189 = 10.70
+MySQL 8 (server-to-server, innodb_flush_log_at_trx_commit=1, binlog disabled)     1      2396.3  306.00us  417.00us  798.00us       0 |      4755.9  104.00us  146.00us  175.00us
+                                                                                      commits-per-fsync: 2003/2168 = 0.92
+MySQL 8 (server-to-server, innodb_flush_log_at_trx_commit=1, binlog disabled)     4      4893.8  473.00us  819.00us    1.17ms       0 |      4881.5  138.00us  325.00us    1.04ms
+                                                                                      commits-per-fsync: 2003/1220 = 1.64
+MySQL 8 (server-to-server, innodb_flush_log_at_trx_commit=1, binlog disabled)    16      2310.9  988.00us    2.81ms    4.65ms       0 |      1470.0  119.00us  941.00us    2.92ms
+                                                                                      commits-per-fsync: 2003/917 = 2.18
 
 This is the row bench/README.md calls the missing apples-to-apples number: InlaySQL
 here is never a library call, it is `inlaysql serve --mysql`, reached over the compose
